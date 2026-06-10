@@ -10,6 +10,10 @@ be considered breaking changes.
 
 ### Added
 
+- `zallet generate-encryption-identity` command for generating the age identity
+  used to encrypt wallet key material, either unencrypted or protected by a
+  passphrase. This removes the need for external tools like `age-keygen` or
+  `rage-keygen` when setting up a wallet.
 - RPC methods:
   - `decoderawtransaction`
   - `decodescript`

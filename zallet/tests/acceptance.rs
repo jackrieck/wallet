@@ -20,7 +20,6 @@ use tempfile::tempdir;
 #[cfg(zallet_build = "wallet")]
 use {
     abscissa_core::fs::File,
-    age::secrecy::ExposeSecret,
     std::io::{BufRead, Write},
 };
 
@@ -81,15 +80,14 @@ fn setup_new_wallet() {
     }
 
     {
-        let mut f = File::create(identity_file).unwrap();
-        writeln!(
-            f,
-            "{}",
-            age::x25519::Identity::generate()
-                .to_string()
-                .expose_secret()
-        )
-        .unwrap();
+        let mut runner = RUNNER.clone();
+        let cmd = runner
+            .arg("--datadir")
+            .arg(datadir.path())
+            .arg("generate-encryption-identity")
+            .run();
+        cmd.wait().unwrap().expect_code(0);
+        assert!(identity_file.exists());
     }
 
     {

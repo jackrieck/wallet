@@ -8,8 +8,8 @@ When run, Zallet will use the [age encryption] identity stored in a wallet's dat
 initialize the wallet's encryption keys. The encryption identity file name (or path) can
 be set with the `keystore.encryption_identity` [config option].
 
-> WARNING: As of the latest Zallet alpha release (0.1.0-alpha.3), `zallet` requires the
-> encryption identity file to already exist. You can generate one with [`rage`].
+> WARNING: `zallet` requires the encryption identity file to already exist. You can
+> generate one with [`zallet generate-encryption-identity`](generate-encryption-identity.md).
 
 ## Identity kinds
 
@@ -50,6 +50,5 @@ with an external device like a YubiKey (with [`age-plugin-yubikey`]) or a KMS.
 
 [age encryption]: https://age-encryption.org/
 [config option]: example-config.md
-[`rage`]: https://github.com/str4d/rage
 [`zallet rpc`]: rpc.md
 [`age-plugin-yubikey`]: https://github.com/str4d/age-plugin-yubikey

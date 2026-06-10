@@ -61,6 +61,10 @@ pub(crate) enum ZalletCmd {
     #[cfg(all(zallet_build = "wallet", feature = "zcashd-import"))]
     MigrateZcashdWallet(MigrateZcashdWalletCmd),
 
+    /// Generate an age identity for encrypting wallet key material.
+    #[cfg(zallet_build = "wallet")]
+    GenerateEncryptionIdentity(GenerateEncryptionIdentityCmd),
+
     /// Initialize wallet encryption.
     #[cfg(zallet_build = "wallet")]
     InitWalletEncryption(InitWalletEncryptionCmd),
@@ -205,6 +209,21 @@ pub(crate) struct MigrateZcashdWalletCmd {
     /// Temporary flag ensuring any alpha users are aware the migration is not stable.
     #[arg(long)]
     pub(crate) this_is_alpha_code_and_you_will_need_to_redo_the_migration_later: bool,
+}
+
+/// `generate-encryption-identity` subcommand
+#[cfg(zallet_build = "wallet")]
+#[derive(Debug, Parser)]
+#[cfg_attr(outside_buildscript, derive(Command))]
+pub(crate) struct GenerateEncryptionIdentityCmd {
+    /// Protect the encryption identity with a passphrase.
+    ///
+    /// You will be prompted for a passphrase; if you do not provide one, a secure
+    /// passphrase will be generated for you. Spending funds will additionally require
+    /// the passphrase (the wallet can be temporarily unlocked with the
+    /// `walletpassphrase` JSON-RPC method).
+    #[arg(short, long)]
+    pub(crate) passphrase: bool,
 }
 
 /// `init-wallet-encryption` subcommand
